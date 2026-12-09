@@ -68,7 +68,6 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- Логика переключения вкладок (SPA) --- */
         .view {
             display: none;
             opacity: 0;
@@ -85,7 +84,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- Стили Главной страницы --- */
         .blocks {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -114,6 +112,172 @@
             padding-left: 0.8rem;
             letter-spacing: -0.3px;
         }
+
+        /* --- АВАТАРКА В АЗИАТСКОМ СТИЛЕ --- */
+        .avatar-block {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.6rem;
+            padding: 1.6rem 1rem 1.2rem;
+            border-radius: 1.2rem;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(193,39,45,0.16), transparent 65%),
+                linear-gradient(180deg, rgba(193,39,45,0.05) 0%, rgba(15,20,30,0.35) 100%);
+            border: 1px solid rgba(193,39,45,0.2);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .avatar-block::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(193,39,45,0.12);
+            border-radius: 1rem;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Лепестки сакуры */
+        .petal-field {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            top: -20px;
+            width: 8px;
+            height: 11px;
+            background: radial-gradient(ellipse at 30% 30%, #ffd4dc, #ff8fa3 70%, #e06c80);
+            border-radius: 8px 0 8px 0;
+            opacity: 0;
+            animation: petalFall linear infinite;
+            filter: drop-shadow(0 0 3px rgba(255,143,163,0.5));
+        }
+
+        .petal:nth-child(1) { left: 8%;  animation-duration: 9s;  animation-delay: 0s;   }
+        .petal:nth-child(2) { left: 22%; animation-duration: 11s; animation-delay: 2.5s; }
+        .petal:nth-child(3) { left: 42%; animation-duration: 10s; animation-delay: 5s;   }
+        .petal:nth-child(4) { left: 58%; animation-duration: 12s; animation-delay: 1.2s; }
+        .petal:nth-child(5) { left: 76%; animation-duration: 8s;  animation-delay: 3.8s; }
+        .petal:nth-child(6) { left: 90%; animation-duration: 13s; animation-delay: 6.5s; }
+
+        @keyframes petalFall {
+            0%   { transform: translateY(0)     rotate(0deg)   translateX(0);    opacity: 0; }
+            10%  { opacity: 0.85; }
+            50%  { transform: translateY(120px) rotate(200deg) translateX(22px); }
+            85%  { opacity: 0.7; }
+            100% { transform: translateY(280px) rotate(400deg) translateX(-18px); opacity: 0; }
+        }
+
+        /* Аватарка + энсо */
+        .avatar-wrap {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            z-index: 2;
+        }
+
+        .enso {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            animation: rotateEnso 40s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(193,39,45,0.45));
+            pointer-events: none;
+        }
+
+        .enso circle {
+            fill: none;
+            stroke: url(#inkGrad);
+            stroke-width: 4.5;
+            stroke-linecap: round;
+        }
+
+        @keyframes rotateEnso {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .avatar-inner {
+            position: relative;
+            z-index: 2;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(255,183,197,0.35);
+            background: #14202d;
+            box-shadow:
+                inset 0 0 24px rgba(0,0,0,0.55),
+                0 6px 22px rgba(0,0,0,0.5),
+                0 0 18px rgba(193,39,45,0.25);
+            transition: transform 0.5s cubic-bezier(0.2,0.9,0.4,1.2), box-shadow 0.4s;
+        }
+
+        .avatar-wrap:hover .avatar-inner {
+            transform: scale(1.06);
+            box-shadow:
+                inset 0 0 24px rgba(0,0,0,0.55),
+                0 6px 22px rgba(0,0,0,0.55),
+                0 0 30px rgba(255,143,163,0.55);
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-name {
+            position: relative;
+            z-index: 2;
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 18px rgba(255,183,197,0.45), 0 0 2px rgba(255,255,255,0.6);
+            margin-bottom: 0.35rem;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        }
+
+        .avatar-name::before,
+        .avatar-name::after {
+            content: '·';
+            color: rgba(255,143,163,0.7);
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        .avatar-role {
+            position: relative;
+            z-index: 2;
+            font-size: 0.68rem;
+            letter-spacing: 7px;
+            padding-left: 7px;
+            color: rgba(255,183,197,0.8);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .enso, .petal { animation: none; }
+            .petal { opacity: 0.4; }
+        }
+        /* --- /АВАТАРКА --- */
 
         .info-list {
             list-style: none;
@@ -182,7 +346,6 @@
             text-align: center;
         }
 
-        /* --- Стили Детальной страницы проекта --- */
         .back-btn {
             display: inline-flex;
             align-items: center;
@@ -294,16 +457,45 @@
         <div class="blocks">
             <!-- Блок ПРОФИЛЬ -->
             <div class="info-card">
-                <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
-                    <img src="avatar.gif" alt="Avatar" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #4facfe; box-shadow: 0 0 15px rgba(79,172,254,0.4);">
+                <!-- Азиатский блок аватарки -->
+                <div class="avatar-block">
+                    <div class="petal-field">
+                        <span class="petal"></span>
+                        <span class="petal"></span>
+                        <span class="petal"></span>
+                        <span class="petal"></span>
+                        <span class="petal"></span>
+                        <span class="petal"></span>
+                    </div>
+
+                    <div class="avatar-wrap">
+                        <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="inkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%"   stop-color="#ffd4dc"/>
+                                    <stop offset="45%"  stop-color="#ff8fa3"/>
+                                    <stop offset="80%"  stop-color="#c1272d"/>
+                                    <stop offset="100%" stop-color="#7a1418"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="88" stroke-dasharray="500 60"/>
+                        </svg>
+                        <div class="avatar-inner">
+                            <img src="avatar.gif" alt="Avatar">
+                        </div>
+                    </div>
+
+                    <div class="avatar-name">ClarkFlow</div>
+                    <div class="avatar-role">Developer</div>
                 </div>
-                <h2>Профиль</h2>
+
+                <h2>📌 Профиль</h2>
                 <ul class="info-list">
-                    <li><strong>Ник:</strong> ClarkFlow</li>
-                    <li><strong>Gmail:</strong> <a href="mailto:hikituy123@gmail.com">hikituy123@gmail.com</a></li>
-                    <li><strong>Telegram-канал:</strong> <a href="https://t.me/+07yt64kEYJthNWEy" target="_blank" rel="noopener noreferrer">t.me/+07yt64kEYJthNWEy</a></li>
-                    <li><strong>GitHub:</strong> <a href="https://github.com/CkFw" target="_blank" rel="noopener noreferrer">@CkFw</a></li>
-                    <li><strong>DonationAlerts</strong> <a href="https://www.donationalerts.com/r/risebrowser" target="_blank" rel="noopener noreferrer">Support Me</a></li>
+                    <li><span class="icon">👤</span> <strong>Ник:</strong> ClarkFlow</li>
+                    <li><span class="icon">✉️</span> <strong>Gmail:</strong> <a href="mailto:hikituy123@gmail.com">hikituy123@gmail.com</a></li>
+                    <li><span class="icon">📱</span> <strong>Telegram-канал:</strong> <a href="https://t.me/+07yt64kEYJthNWEy" target="_blank" rel="noopener noreferrer">t.me/+07yt64kEYJthNWEy</a></li>
+                    <li><span class="icon">🐙</span> <strong>GitHub:</strong> <a href="https://github.com/CkFw" target="_blank" rel="noopener noreferrer">@CkFw</a></li>
+                    <li><span class="icon">💳</span> <strong>DonationAlerts</strong> <a href="https://www.donationalerts.com/r/risebrowser" target="_blank" rel="noopener noreferrer">Support Me</a></li>
                 </ul>
             </div>
 
@@ -311,7 +503,6 @@
             <div class="info-card">
                 <h2>📁 Репозитории</h2>
                 
-                <!-- QuickFind -->
                 <div class="repo-item">
                     <div class="repo-name">
                         <a href="#" class="repo-link" data-project="quickfind">QuikFind →</a>
@@ -319,7 +510,6 @@
                     <div class="repo-desc">Ультралёгкий лаунчер для Windows (0.7 МБ ОЗУ, 610 КБ вес).</div>
                 </div>
 
-                <!-- Rise -->
                 <div class="repo-item">
                     <div class="repo-name">
                         <a href="#" class="repo-link" data-project="rise">Rise →</a>
@@ -327,7 +517,6 @@
                     <div class="repo-desc">Браузер.</div>
                 </div>
 
-                <!-- Hear You -->
                 <div class="repo-item">
                     <div class="repo-name">
                         <a href="#" class="repo-link" data-project="hearyou">Hear You →</a>
@@ -364,18 +553,15 @@
 </div>
 
 <script>
-    // --- База данных проектов ---
     const projectsData = {
         quickfind: {
             title: "QuikFind",
             tags: ["C++", "Win32 API", "0.7 МБ ОЗУ", "610 КБ"],
             desc: "Ультралёгкий и молниеносный лаунчер для Windows. Позволяет мгновенно искать в интернете или открывать ссылки с помощью настраиваемой горячей клавиши. Написан на чистом C++ без использования тяжелых фреймворков.",
-            
             link: "https://github.com/CkFw/QuikFind/releases/tag/v1.0",
-            linkText: "Скачать", 
-            
+            linkText: "Скачать",
             images: [
-                "img/quickfind/screen1.png", 
+                "img/quickfind/screen1.png",
                 "img/quickfind/screen2.png"
             ]
         },
@@ -401,7 +587,6 @@
         }
     };
 
-    // --- Логика переключения ---
     const mainView = document.getElementById('main-view');
     const projectView = document.getElementById('project-view');
     const backBtn = document.getElementById('back-btn');
@@ -418,11 +603,10 @@
 
         pTitle.textContent = data.title;
         pDesc.textContent = data.desc;
-        
-        // Настраиваем кнопку
+
         pLink.href = data.link;
         pLink.textContent = data.linkText || "Скачать";
-        
+
         pTags.innerHTML = '';
         data.tags.forEach(tag => {
             const span = document.createElement('span');
@@ -436,13 +620,13 @@
             const img = document.createElement('img');
             img.src = imgSrc;
             img.alt = data.title + " screenshot";
-            img.onclick = () => window.open(imgSrc, '_blank'); 
+            img.onclick = () => window.open(imgSrc, '_blank');
             pGallery.appendChild(img);
         });
 
         mainView.classList.remove('active');
         projectView.classList.add('active');
-        
+
         document.querySelector('.card').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -459,7 +643,6 @@
         mainView.classList.add('active');
     });
 
-    // --- Эффект движения фона от мыши ---
     (function() {
         const body = document.body;
         function onMouseMove(e) {
